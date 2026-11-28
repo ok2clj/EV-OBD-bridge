@@ -17,7 +17,7 @@ OBDb's repository includes a request to contact support@clutch.engineering and j
 
 ## Dependencies and references
 
-Kotlin, AndroidX/Compose, Gson and Gradle: Apache-2.0 upstream components (their own notices apply). Eclipse Paho Java client 1.2.5 is dual EPL-2.0 / EDL-1.0; use the EDL distribution option with GPL-3.0-or-later application code, retain upstream notices packaged with the dependency. No external binary is relicensed by this repository. A complete resolved dependency notice/SBOM is pending before production distribution.
+Kotlin, kotlinx.coroutines, AndroidX/Compose, Gson and Gradle: Apache-2.0 upstream components (their own notices apply). The Apache-2.0 license text is included in `licenses/Apache-2.0.txt` and in APK assets. Runtime source locations: https://github.com/JetBrains/kotlin , https://github.com/Kotlin/kotlinx.coroutines , https://android.googlesource.com/platform/frameworks/support/ , https://github.com/google/gson . Gradle and its wrapper are build tools; they are not included in the APK. Eclipse Paho Java client 1.2.5 is dual EPL-2.0 / EDL-1.0; use the EDL distribution option with GPL-3.0-or-later application code, retain upstream notices packaged with the dependency. No external binary is relicensed by this repository. A complete resolved dependency notice/SBOM is pending before production distribution.
 
 Primary implementation references:
 - https://developer.android.com/develop/connectivity/bluetooth/bt-permissions
