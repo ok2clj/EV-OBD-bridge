@@ -1,6 +1,24 @@
 # Verification record
 
-Initial implementation 2026-11-28. This file is updated with actual build/test results before delivery.
+Initial implementation 2026-11-28.
+
+## Confirmed local results
+
+- JDK 17, Gradle 8.11.1 (distribution SHA-256 checked against the official checksum), Android SDK 35 and Build Tools 35.0.0 installed in this chat workspace.
+- `:core:test`: **10 passed, 0 failed, 0 skipped**.
+- `:app:lintDebug`: **0 errors, 15 warnings** in the generated report. Warnings include newer dependency versions, unused resources, KTX suggestions and API-specific manifest/backup hints. Dependencies are deliberately pinned; a full production dependency/security audit is pending.
+- `:app:assembleDebug` and `:app:assembleDebugAndroidTest`: **BUILD SUCCESSFUL**.
+- APK metadata confirms package `cz.ok2clj.evobdbridge`, version `0.1.0-alpha01`, minimum API 29 (Android 10), target API 35.
+- `apksigner verify --verbose`: signature verified, APK Signature Scheme v2, debug certificate. This is an installable test build, not a production release.
+- APK checked to contain all four profiles and Paho/CanZE/OBDb notices.
+- Delivered local APK SHA-256: `50fb1bcfd3cd75d0df749450bc464e6be36d8ce9734c8d70ae6f30a6454fbca3` (24,873,650 bytes).
+- Code/resource build snapshot: `c0e70ec79fdca3c411e25baf521f65e03b98abfb`. Later documentation/ignore-only commits do not change the APK. The final Apache-license asset update changes only `assets/notices/Apache-2.0.txt` and `assets/notices/THIRD_PARTY.md`; all DEX files and the binary Android manifest match the preceding tested code/resource snapshot `966a4477f10156c6153bcc6368cefac2675cc904`.
+
+## GitHub Actions
+
+Automated build and report/APK upload succeeded for the application code at `b171558621961f5d6b8fffb0fcd13fbaeb6072d5`: https://github.com/ok2clj/EV-OBD-bridge/actions/runs/46197092622 . The final code/resource snapshot also passed an independent build and API 29 emulator test: https://github.com/ok2clj/EV-OBD-bridge/actions/runs/46197338515 . Both jobs completed successfully. API 29 demo instrumentation **passed** at `b171558621961f5d6b8fffb0fcd13fbaeb6072d5`: 1 test started, 1 finished, BUILD SUCCESSFUL. It started the foreground demo, observed measurements and stopped the service without a Bluetooth adapter. The final license-asset snapshot `c0e70ec79fdca3c411e25baf521f65e03b98abfb` also passed the build, checks/APK artifact upload and API 29 demo emulator step: https://github.com/ok2clj/EV-OBD-bridge/actions/runs/46197590179 . Both build and emulator reports are available as artifacts. No physical Bluetooth adapter or live MQTT broker was involved in this demo test.
+
+The first development runs exposed obsolete SDK setup defaults and a Kotlin receiver-name collision in MQTT credentials; both were fixed. Failed intermediate runs are retained as development history.
 
 ## Test scope
 
