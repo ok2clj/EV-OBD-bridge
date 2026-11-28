@@ -100,10 +100,12 @@ class BridgeService: Service() {
   catch(e: Exception) { store.log("Session stopped: ${e.javaClass.simpleName}"); BridgeRuntime.state.update { it.copy(status="error") } }
   finally {
    transport?.close(); transport=null
+   withContext(NonCancellable) {
    publications.close(); mqttJob?.cancelAndJoin()
    store.log("Session end: ${BridgeRuntime.state.value.status}"); store.close()
    BridgeRuntime.state.update { it.copy(running=false,mqtt="offline") }
    if(wake?.isHeld == true) wake?.release()
+   }
   }
  }
  override fun onDestroy() { task?.cancel(); transport?.close(); scope.cancel(); if(wake?.isHeld==true) wake?.release(); super.onDestroy() }
