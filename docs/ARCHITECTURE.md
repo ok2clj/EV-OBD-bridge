@@ -1,0 +1,13 @@
+# Architecture and operational boundaries
+
+`core`: pure JVM profile validation, per-profile command allowlist, ELM payload decoding, session guard, HA discovery generation. No Android dependency.
+
+`app`: Compose activity, user configuration with Keystore password encryption, SQLite storage, bounded BLE scan / paired SPP listing, foreground service, BLE/SPP byte transports, serialized ELM prompt session and separate MQTT worker. Polling does not depend on the broker's reachability. Broker failures retry at 30 seconds; vehicle disconnects end the session. Every new session requires a visible user action; START_NOT_STICKY, no boot receiver.
+
+Paths: assets/profiles/*.json → Profile validation → ElmSession allowlist → chosen transport → bounded ELM prompt response → decoder/range validation → SQLite + StateFlow UI + conflated MQTT publication queue. At most one ELM request is outstanding. BLE GATT operations await callbacks and time out; writes use 20-byte chunks. Unsupported UUID layouts fail closed. SPP uses standard authenticated RFCOMM UUID; no insecure fallback socket.
+
+Safety: fixed UDS 0x22 reads; no session control, security access, writes, resets, fault clearing or tester-present. The allowlist is enforced immediately before sending. Setup is fixed AT configuration only. ATRV is adapter-local but adapter accuracy is unknown. The 12.2 V threshold is conservative and not user-configurable in this alpha. Sleep cannot be inferred reliably from response absence. Once a response stream fails, no wake probes or vehicle reconnects are scheduled. Successful reads can keep a vehicle awake until manual stop or session guard. Read-only does not mean electrically passive.
+
+Privacy: only selected metrics and availability go to the configured broker. Credentials and Bluetooth address are not exported. Local CSV includes profile id, time, demo flag and values, plus generic event/error classes; no raw CAN replies. Local data is not Android-backup eligible. Export and subsequent sharing are user-controlled.
+
+TLS: Paho SSL transport with platform trust and HTTPS hostname verification; no trust-all manager or plaintext URI fallback. Private CA support and mutual TLS are pending. Discovery is retained, state is not; offline availability is retained on normal exit and LWT covers abnormal loss. Sensors expire after 120 s. Discovery is reissued on broker reconnect/new session; subscribing to HA birth for immediate republish is pending. Installation and profile IDs isolate devices, with an additional demo suffix. Changing units/meaning under an existing id is unsupported; use a new metric/profile id.

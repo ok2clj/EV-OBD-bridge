@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "skoda_enyaq_gen1",
+  "name": "Škoda Enyaq (1st generation)",
+  "protocol": "7",
+  "status": "experimental",
+  "sources": [
+    {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "f0f88ef0eb37c3221acae9f6ae2273bb0281f623",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "notes": "ID.4 data adapted to Enyaq as unverified MEB hypothesis.",
+  "metrics": [
+    {
+      "id": "soc",
+      "name": "State of charge (estimated display)",
+      "request": "22028C",
+      "header": "17FC007B",
+      "responseHeader": "17FE007B",
+      "offset": 0,
+      "bytes": 1,
+      "scale": 0.4434782608695652,
+      "add": -6.4,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "deviceClass": "battery",
+      "demo": 67.5
+    },
+    {
+      "id": "pack_voltage",
+      "name": "HV battery voltage",
+      "request": "221E3B",
+      "header": "17FC007B",
+      "responseHeader": "17FE007B",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.25,
+      "add": 0,
+      "min": 0,
+      "max": 600,
+      "unit": "V",
+      "deviceClass": "voltage",
+      "demo": 370
+    }
+  ]
+}

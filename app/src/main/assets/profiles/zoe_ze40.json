@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "zoe_ze40",
+  "name": "Renault Zoe ZE40",
+  "protocol": "6",
+  "status": "experimental",
+  "sources": [
+    {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "soc",
+      "name": "State of charge (BMS)",
+      "request": "222002",
+      "header": "7E4",
+      "responseHeader": "7EC",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.02,
+      "add": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "deviceClass": "battery",
+      "demo": 67.5
+    },
+    {
+      "id": "soh",
+      "name": "State of health",
+      "request": "223206",
+      "header": "7E4",
+      "responseHeader": "7EC",
+      "offset": 0,
+      "bytes": 1,
+      "scale": 1,
+      "add": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "deviceClass": "",
+      "demo": 94
+    }
+  ]
+}

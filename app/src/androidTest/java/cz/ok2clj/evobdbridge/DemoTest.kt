@@ -1,0 +1,15 @@
+package cz.ok2clj.evobdbridge
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.*
+import org.junit.Rule
+import org.junit.Test
+
+class DemoTest {
+ @get:Rule val compose=createAndroidComposeRule<MainActivity>()
+ @Test fun demoStartsAndStopsWithoutBluetooth() {
+  compose.onNodeWithText(compose.activity.getString(R.string.start)).performScrollTo().performClick()
+  compose.waitUntil(10_000) { BridgeRuntime.state.value.values.isNotEmpty() }
+  compose.onNodeWithText(compose.activity.getString(R.string.stop)).performScrollTo().performClick()
+  compose.waitUntil(10_000) { !BridgeRuntime.state.value.running }
+ }
+}

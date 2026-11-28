@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "zoe_ze50",
+  "name": "Renault Zoe ZE50",
+  "protocol": "7",
+  "status": "experimental",
+  "sources": [
+    {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "soc",
+      "name": "State of charge",
+      "request": "229002",
+      "header": "18DADBF1",
+      "responseHeader": "18DAF1DB",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.01,
+      "add": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "deviceClass": "battery",
+      "demo": 67.5
+    },
+    {
+      "id": "pack_voltage",
+      "name": "HV battery voltage",
+      "request": "229005",
+      "header": "18DADBF1",
+      "responseHeader": "18DAF1DB",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.1,
+      "add": 0,
+      "min": 0,
+      "max": 500,
+      "unit": "V",
+      "deviceClass": "voltage",
+      "demo": 370
+    }
+  ]
+}
