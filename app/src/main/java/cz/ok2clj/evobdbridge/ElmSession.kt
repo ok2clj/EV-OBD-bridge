@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package cz.ok2clj.evobdbridge
 import cz.ok2clj.evobdbridge.core.*
 import kotlinx.coroutines.withTimeout

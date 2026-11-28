@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package cz.ok2clj.evobdbridge.core
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,11 +32,13 @@ class CoreTest {
  }
  @Test fun malformedNegativeTruncatedOutOfRangeAndAmbiguousRepliesAreMissing() {
   val m=profile().metrics.first()
-  listOf("NO DATA>","7F2231>","6290021A>","629002FFFF>","629002GGGG>","6290021A5E\r6290021A5E>","0:6290021A5E>","18DAF1DB056290021A5E>").forEach { assertNull(it,Elm.decode(it,m)) }
+  listOf("NO DATA>","7F2231>","6290021A>","629002FFFF>","629002GGGG>","NO DATA\r6290021A5E>","6290021A5E\r6290021A5E>","0:6290021A5E>","18DAF1DB056290021A5E>").forEach { assertNull(it,Elm.decode(it,m)) }
  }
  @Test fun voltageAndFailClosedProtection() {
   assertEquals(12.6,Elm.voltage("ATRV\r12.6V\r>")!!,0.01)
   assertNull(Elm.voltage("NO DATA>"))
+  assertNull(Elm.voltage("112.6V>"))
+  assertNull(Elm.voltage("12.6V\r13.1V>"))
   val g=SessionGuard(1000)
   assertEquals(StopReason.UNKNOWN_VOLTAGE,g.beforePoll(1001,null))
   assertEquals(StopReason.LOW_VOLTAGE,g.beforePoll(1001,12.1))

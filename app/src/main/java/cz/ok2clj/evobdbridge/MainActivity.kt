@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package cz.ok2clj.evobdbridge
 
 import android.Manifest
@@ -55,7 +56,7 @@ private fun BridgeScreen(activity: MainActivity) {
  var profiles by remember { mutableStateOf(Profiles.load(context)) }
  var selected by remember { mutableStateOf(profiles.firstOrNull { it.id == settings.get("profile") } ?: profiles.first { it.id == "zoe_ze50" }) }
  val state by BridgeRuntime.state.collectAsStateWithLifecycle()
- var demo by remember { mutableStateOf(true) }
+ var demo by remember { mutableStateOf(if (state.running) state.demo else true) }
  var awake by remember { mutableStateOf(false) }
  var transport by remember { mutableStateOf(settings.get("transport","BLE")) }
  var address by remember { mutableStateOf(settings.get("address")) }

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package cz.ok2clj.evobdbridge
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -23,13 +24,13 @@ class Store(context: Context): SQLiteOpenHelper(context, "telemetry.db", null, 1
   val db = writableDatabase
   db.beginTransaction()
   try {
-   values.forEach { (id, value) -> db.execSQL("INSERT INTO sample VALUES(?,?,?,?,?)", arrayOf(System.currentTimeMillis(), profile, if(demo) 1 else 0, id, value)) }
+   values.forEach { (id, value) -> db.execSQL("INSERT INTO sample VALUES(?,?,?,?,?)", arrayOf<Any>(System.currentTimeMillis(), profile, if(demo) 1 else 0, id, value)) }
    db.execSQL("DELETE FROM sample WHERE rowid NOT IN (SELECT rowid FROM sample ORDER BY rowid DESC LIMIT 50000)")
    db.setTransactionSuccessful()
   } finally { db.endTransaction() }
  }
  fun log(message: String) {
-  writableDatabase.execSQL("INSERT INTO log VALUES(?,?)", arrayOf(System.currentTimeMillis(), message.take(300)))
+  writableDatabase.execSQL("INSERT INTO log VALUES(?,?)", arrayOf<Any>(System.currentTimeMillis(), message.take(300)))
   writableDatabase.execSQL("DELETE FROM log WHERE rowid NOT IN (SELECT rowid FROM log ORDER BY rowid DESC LIMIT 1000)")
  }
  fun export(): String = buildString {
