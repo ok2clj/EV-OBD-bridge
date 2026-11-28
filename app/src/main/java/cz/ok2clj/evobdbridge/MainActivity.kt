@@ -131,6 +131,7 @@ private fun BridgeScreen(activity: MainActivity) {
    } }
   }
   Text(stringResource(R.string.experimental),style=MaterialTheme.typography.labelSmall)
+  if(selected.id == "skoda_enyaq_gen1") Text(stringResource(R.string.enyaq_warning),color=MaterialTheme.colorScheme.primary)
   Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
    FilterChip(selected=demo,onClick={demo=true},enabled=!state.running,label={Text(stringResource(R.string.demo_short))})
    FilterChip(selected=!demo,onClick={demo=false},enabled=!state.running,label={Text(stringResource(R.string.live_short))})
