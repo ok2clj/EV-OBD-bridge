@@ -1,5 +1,7 @@
 # Verification record
 
+For the latest 0.2.0-alpha01 build, Android 8/10/15 tests and new features, see [0.2 release and verification](RELEASE-0.2.md). The record below describes the initial 0.1 build.
+
 Initial implementation 2026-11-28.
 
 ## Confirmed local results

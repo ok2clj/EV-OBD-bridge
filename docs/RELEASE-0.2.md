@@ -25,3 +25,17 @@ Maximum permitted charging power is a limit, NOT actual charging power. Individu
 The initial version's broader sleep/hardware limitations still apply. Selecting a faster period can keep a vehicle awake. Use this alpha only during a manually supervised session.
 
 Validation: local Gradle execution is blocked by the current environment's refusal to bind its required local socket; GitHub Actions is used for build/lint/unit and emulator validation. Results will be recorded after the run.
+
+## Confirmed verification
+
+GitHub Actions run https://github.com/ok2clj/EV-OBD-bridge/actions/runs/47649614979 , executable source commit `8f053e962037a9912e09988c7e62348a0a88895f`:
+- APK and test APK assembled successfully; Android Lint passed.
+- 13 JVM unit tests passed (10 existing + 3 selection/timing/signed-decoding tests).
+- API 26 / Android 8.0: 2 UI tests passed.
+- API 29 / Android 10: 2 UI tests passed.
+- API 35 / Android 15: 2 UI tests passed.
+- UI tests check demo start/measurement/stop and opening the reading menu with a 300-second option. These tests use no vehicle or live broker; BLE/SPP and physical screen-off behavior remain unverified.
+
+APK ZIP artifact: https://github.com/ok2clj/EV-OBD-bridge/actions/runs/47649614979/artifacts/15987598035 . The ZIP contains app-debug.apk with minimum API 26, version 0.2.0-alpha01 (versionCode 2).
+
+GitHub sign-in is required for this private repository. Debug signing keys can differ from previous builds. If an update is rejected due to a signature mismatch, export your measurements before uninstalling the old app; uninstalling deletes measurements and settings. Stable release signing remains pending.

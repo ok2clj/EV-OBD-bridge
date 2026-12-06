@@ -11,9 +11,9 @@ Experimental local EV telemetry → Bluetooth ELM327 → MQTT TLS → Home Assis
 - Four JSON profiles: Renault Zoe ZE50, ZE40, Volkswagen ID.4, Škoda Enyaq first generation. See [profile evidence](docs/PROFILES.md).
 - Explicit read-only UDS 0x22 allowlist, serialized ELM requests, bounded reply parsing, range validation.
 - User-started foreground service with Stop notification, bounded wake lock, no boot start and no reconnect to the car.
-- Supply-voltage check via ATRV before each batch; fail closed below 12.2 V or on unknown voltage. Three consecutive invalid readings stop the session. selectable 5/10/30/60/300-second target periods and a hard 15-minute session timeout.
+- Supply-voltage check via ATRV before each batch; fail closed below 12.2 V or on unknown voltage. Three consecutive invalid readings stop the session. Selectable 5/10/30/60/300-second target periods and a hard 15-minute session timeout.
 - SQLite history (50,000 samples), bounded event logs (1,000), CSV export via Android file picker.
-- TLS-only MQTT 3.1.1, system trust store and hostname verification, QoS 1, retained HA discovery and availability, LWT, non-retained state, 120-second sensor expiry. Broker retry does not reconnect the vehicle.
+- TLS-only MQTT 3.1.1, system trust store and hostname verification, QoS 1, retained HA discovery and availability, LWT, non-retained state, sensor expiry of max(120 seconds, three polling periods). Broker retry does not reconnect the vehicle.
 - MQTT password encrypted with Android Keystore AES-GCM; backup disabled; no VIN, GPS, analytics, raw reply or credential logging.
 - Reviewed JSON import through the Android file picker; profiles cannot supply arbitrary initialization commands or executable formulas.
 
