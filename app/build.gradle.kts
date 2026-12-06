@@ -3,7 +3,7 @@ plugins { id("com.android.application"); kotlin("android"); id("org.jetbrains.ko
 android {
  namespace = "cz.ok2clj.evobdbridge"
  compileSdk = 35
- defaultConfig { applicationId = "cz.ok2clj.evobdbridge"; minSdk = 29; targetSdk = 35; versionCode = 1; versionName = "0.1.0-alpha01"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+ defaultConfig { applicationId = "cz.ok2clj.evobdbridge"; minSdk = 26; targetSdk = 35; versionCode = 2; versionName = "0.2.0-alpha01"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
  buildFeatures { compose = true }
  bundle { language { enableSplit = false } }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

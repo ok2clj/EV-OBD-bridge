@@ -7,7 +7,7 @@ data class Source(val url: String, val revision: String, val license: String)
 data class Metric(val id: String, val name: String, val request: String, val header: String,
  val responseHeader: String, val offset: Int, val bytes: Int, val scale: Double,
  val add: Double, val min: Double, val max: Double, val unit: String, val deviceClass: String,
- val demo: Double)
+ val demo: Double, val signed: Boolean = false, val nameCs: String? = null)
 data class Profile(val schemaVersion: Int, val id: String, val name: String, val protocol: String,
  val status: String, val sources: List<Source>, val metrics: List<Metric>) {
  fun validate(): Profile {

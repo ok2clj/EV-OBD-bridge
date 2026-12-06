@@ -6,7 +6,7 @@ import org.eclipse.paho.client.mqttv3.*
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
 import java.net.URI
 
-class MqttBridge(settings: Settings, private val profile: Profile, private val demo: Boolean) {
+class MqttBridge(settings: Settings, private val profile: Profile, private val demo: Boolean, private val period: Int = 30, private val fullProfile: Profile = profile) {
  private val node = Discovery.node(settings.installation, profile, demo)
  private val uri = settings.get("broker")
  private val username = settings.get("username")
@@ -24,7 +24,8 @@ class MqttBridge(settings: Settings, private val profile: Profile, private val d
    setWill("evobd/$node/availability", "offline".toByteArray(), 1, true)
   }
   c.connect(options)
-  profile.metrics.forEach { metric -> publish("homeassistant/sensor/$node/${metric.id}/config", Discovery.config(node, profile, metric, demo), true) }
+  fullProfile.metrics.filter { old -> profile.metrics.none { it.id == old.id } }.forEach { publish("homeassistant/sensor/$node/${it.id}/config", "", true) }
+  profile.metrics.forEach { metric -> publish("homeassistant/sensor/$node/${metric.id}/config", Discovery.config(node, profile, metric, demo, Polling.expiry(period)), true) }
   publish("evobd/$node/availability", "online", true)
  }
  fun state(values: Map<String, Double>) { publish("evobd/$node/state", Gson().toJson(values), false) }

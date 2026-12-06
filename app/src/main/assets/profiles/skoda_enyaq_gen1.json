@@ -27,7 +27,8 @@
       "max": 100,
       "unit": "%",
       "deviceClass": "battery",
-      "demo": 67.5
+      "demo": 67.5,
+      "nameCs": "Stav nabití (odhad displeje)"
     },
     {
       "id": "pack_voltage",
@@ -43,7 +44,44 @@
       "max": 600,
       "unit": "V",
       "deviceClass": "voltage",
-      "demo": 370
+      "demo": 370,
+      "nameCs": "Napětí trakční baterie"
+    },
+    {
+      "id": "temperature_min",
+      "name": "Minimum battery temperature",
+      "nameCs": "Nejnižší teplota baterie",
+      "request": "221E0F",
+      "header": "17FC007B",
+      "responseHeader": "17FE007B",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.015625,
+      "add": 0,
+      "min": -40,
+      "max": 100,
+      "unit": "°C",
+      "deviceClass": "temperature",
+      "demo": 20,
+      "signed": true
+    },
+    {
+      "id": "temperature_max",
+      "name": "Maximum battery temperature",
+      "nameCs": "Nejvyšší teplota baterie",
+      "request": "221E0E",
+      "header": "17FC007B",
+      "responseHeader": "17FE007B",
+      "offset": 0,
+      "bytes": 2,
+      "scale": 0.015625,
+      "add": 0,
+      "min": -40,
+      "max": 100,
+      "unit": "°C",
+      "deviceClass": "temperature",
+      "demo": 24,
+      "signed": true
     }
   ]
 }

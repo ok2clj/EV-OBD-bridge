@@ -52,4 +52,9 @@
  <string name="exported">Export complete</string>
  <string name="import_hint">Import only reviewed profiles. UDS 0x22 reads are enforced; importing a profile does not prove compatibility.</string>
  <string name="enyaq_warning">Enyaq uses an unverified adaptation of the ID.4 profile. Vehicle testing is required.</string>
+<string name="read_settings">Reading settings</string>
+<string name="choose_values">Values to read (at least one)</string>
+<string name="period">Target update period</string>
+<string name="period_hint">Measured from batch start to batch start. Slow replies or many values can extend the interval. Faster polling can keep the car awake. The 15-minute session limit remains.</string>
+<string name="done">Done</string>
 </resources>

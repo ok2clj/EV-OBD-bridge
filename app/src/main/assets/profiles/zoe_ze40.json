@@ -26,7 +26,8 @@
       "max": 100,
       "unit": "%",
       "deviceClass": "battery",
-      "demo": 67.5
+      "demo": 67.5,
+      "nameCs": "Stav nabití"
     },
     {
       "id": "soh",
@@ -42,7 +43,26 @@
       "max": 100,
       "unit": "%",
       "deviceClass": "",
-      "demo": 94
+      "demo": 94,
+      "nameCs": "Zdraví baterie"
+    },
+    {
+      "id": "temperature_avg",
+      "name": "Battery rack temperature",
+      "nameCs": "Teplota baterie",
+      "request": "222001",
+      "header": "7E4",
+      "responseHeader": "7EC",
+      "offset": 0,
+      "bytes": 1,
+      "scale": 1,
+      "add": -40,
+      "min": -40,
+      "max": 120,
+      "unit": "°C",
+      "deviceClass": "temperature",
+      "demo": 22,
+      "signed": false
     }
   ]
 }

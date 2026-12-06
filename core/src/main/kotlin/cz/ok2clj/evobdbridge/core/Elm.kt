@@ -14,7 +14,9 @@ object Elm {
   val payload = hex.drop(prefix.length)
   val begin = metric.offset * 2
   if (payload.length < begin + metric.bytes * 2) return null
-  val value = payload.substring(begin, begin + metric.bytes * 2).toLong(16) * metric.scale + metric.add
+  val rawValue = payload.substring(begin, begin + metric.bytes * 2).toLong(16)
+  val integer = if (metric.signed && rawValue and (1L shl (metric.bytes * 8 - 1)) != 0L) rawValue - (1L shl (metric.bytes * 8)) else rawValue
+  val value = integer * metric.scale + metric.add
   return value.takeIf { it.isFinite() && it in metric.min..metric.max }
  }
  fun voltage(raw: String): Double? {

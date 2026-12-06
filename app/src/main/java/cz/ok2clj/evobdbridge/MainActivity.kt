@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package cz.ok2clj.evobdbridge
 
+import cz.ok2clj.evobdbridge.core.Polling
 import android.Manifest
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothManager
@@ -68,6 +69,10 @@ private fun BridgeScreen(activity: MainActivity) {
  var scanning by remember { mutableStateOf(false) }
  val devices = remember { mutableStateMapOf<String,String>() }
  var expanded by remember { mutableStateOf(false) }
+ var showReadSettings by remember { mutableStateOf(false) }
+ var chosen by remember(selected.id) { mutableStateOf(Polling.metrics(selected,settings.get("metrics_${selected.id}")).map { it.id }.toSet()) }
+ var period by remember(selected.id) { mutableIntStateOf(Polling.period(settings.get("period_${selected.id}"))) }
+ fun metricName(metric: cz.ok2clj.evobdbridge.core.Metric): String = if(context.resources.configuration.locales[0].language == "cs") metric.nameCs ?: metric.name else metric.name
  val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
   if(result.values.any { !it }) message = R.string.permission
  }
@@ -108,7 +113,7 @@ private fun BridgeScreen(activity: MainActivity) {
   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
    TextButton(onClick={ settings.set("language","cs"); activity.recreate() }) { Text("Čeština") }
    TextButton(onClick={ settings.set("language","en"); activity.recreate() }) { Text("English") }
-   Text("0.1.0 α",Modifier.padding(top=12.dp),style=MaterialTheme.typography.labelMedium)
+   Text("0.2.0 α",Modifier.padding(top=12.dp),style=MaterialTheme.typography.labelMedium)
   }
   Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
    Text(stringResource(status(state.status)),style=MaterialTheme.typography.titleLarge)
@@ -117,7 +122,7 @@ private fun BridgeScreen(activity: MainActivity) {
    selected.metrics.forEach { metric ->
     state.values[metric.id]?.let { value ->
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
-      Text(when(metric.id) { "soc" -> if(settings.get("language")=="cs") "Stav nabití" else "State of charge"; "soh" -> if(settings.get("language")=="cs") "Zdraví baterie" else "State of health"; else -> if(settings.get("language")=="cs") "Napětí trakční baterie" else "HV battery voltage" })
+      Text(metricName(metric),Modifier.weight(1f))
       Text("%.1f %s".format(value,metric.unit),color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      }
     }
@@ -137,6 +142,28 @@ private fun BridgeScreen(activity: MainActivity) {
    FilterChip(selected=demo,onClick={demo=true},enabled=!state.running,label={Text(stringResource(R.string.demo_short))})
    FilterChip(selected=!demo,onClick={demo=false},enabled=!state.running,label={Text(stringResource(R.string.live_short))})
   }
+  OutlinedButton(enabled=!state.running,onClick={showReadSettings=true}) { Text(stringResource(R.string.read_settings)) }
+  Text("${chosen.size}/${selected.metrics.size} · ${period} s",style=MaterialTheme.typography.labelSmall)
+  if(showReadSettings) AlertDialog(onDismissRequest={showReadSettings=false},title={Text(stringResource(R.string.read_settings))},text={
+   Column(Modifier.verticalScroll(rememberScrollState())) {
+    Text(stringResource(R.string.choose_values))
+    selected.metrics.forEach { metric -> Row {
+     Checkbox(checked=metric.id in chosen,onCheckedChange={ checked ->
+      if(checked || chosen.size>1) {
+       chosen=if(checked) chosen+metric.id else chosen-metric.id
+       settings.set("metrics_${selected.id}",chosen.sorted().joinToString(","))
+      }
+     })
+     Text(metricName(metric),Modifier.padding(top=10.dp))
+    } }
+    Text(stringResource(R.string.period))
+    Polling.periods.forEach { seconds -> Row {
+     RadioButton(selected=period==seconds,onClick={period=seconds;settings.set("period_${selected.id}",seconds.toString())})
+     Text("$seconds s",Modifier.padding(top=10.dp))
+    } }
+    Text(stringResource(R.string.period_hint),style=MaterialTheme.typography.bodySmall)
+   }
+  },confirmButton={TextButton(onClick={showReadSettings=false}) { Text(stringResource(R.string.done)) }})
   if(!demo) {
    Text(stringResource(R.string.transport),style=MaterialTheme.typography.titleMedium)
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) { listOf("BLE","SPP").forEach { mode -> FilterChip(selected=transport==mode,onClick={transport=mode;devices.clear()},enabled=!state.running,label={Text(mode)}) } }

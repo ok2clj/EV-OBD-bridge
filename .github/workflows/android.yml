@@ -39,6 +39,10 @@ jobs:
           name: EV-OBD-Bridge-debug
           path: app/build/outputs/apk/debug/*.apk
   emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 29, 35]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -55,12 +59,12 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api }}
           arch: x86_64
           disable-animations: true
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: emulator-report
+          name: emulator-report-${{ matrix.api }}
           path: app/build/reports/androidTests/

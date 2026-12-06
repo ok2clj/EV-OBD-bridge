@@ -13,4 +13,10 @@ class DemoTest {
   compose.onNodeWithText(compose.activity.getString(R.string.stop)).performScrollTo().performClick()
   compose.waitUntil(10_000) { !BridgeRuntime.state.value.running }
  }
+ @Test fun readingMenuOffersValuesAndPeriod() {
+  compose.onNodeWithText(compose.activity.getString(R.string.read_settings)).performScrollTo().performClick()
+  compose.onNodeWithText(compose.activity.getString(R.string.period)).assertExists()
+  compose.onNodeWithText("300 s").performScrollTo().assertExists()
+  compose.onNodeWithText(compose.activity.getString(R.string.done)).performClick()
+ }
 }

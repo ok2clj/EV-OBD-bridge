@@ -52,4 +52,9 @@
  <string name="exported">Export dokončen</string>
  <string name="import_hint">Importuj jen prověřené profily. Povoleny jsou jen dotazy UDS 0x22; import sám nepotvrzuje kompatibilitu.</string>
  <string name="enyaq_warning">Enyaq používá neověřený profil odvozený z ID.4. Je nutný test na vozidle.</string>
+<string name="read_settings">Nastavení vyčítání</string>
+<string name="choose_values">Vyčítané hodnoty (alespoň jedna)</string>
+<string name="period">Požadovaná perioda aktualizace</string>
+<string name="period_hint">Od začátku dávky k začátku další. Pomalé odpovědi nebo více hodnot mohou interval prodloužit. Častější čtení může bránit uspání auta. Limit relace 15 minut zůstává.</string>
+<string name="done">Hotovo</string>
 </resources>
