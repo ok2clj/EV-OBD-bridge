@@ -23,6 +23,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -52,6 +53,7 @@ class MainActivity: ComponentActivity() {
 @Composable
 private fun BridgeScreen(activity: MainActivity) {
  val context = LocalContext.current
+ val language = LocalConfiguration.current.locales[0].language
  val scope = rememberCoroutineScope()
  val settings = remember { Settings(context) }
  var profiles by remember { mutableStateOf(Profiles.load(context)) }
@@ -72,7 +74,7 @@ private fun BridgeScreen(activity: MainActivity) {
  var showReadSettings by remember { mutableStateOf(false) }
  var chosen by remember(selected.id) { mutableStateOf(Polling.metrics(selected,settings.get("metrics_${selected.id}")).map { it.id }.toSet()) }
  var period by remember(selected.id) { mutableIntStateOf(Polling.period(settings.get("period_${selected.id}"))) }
- fun metricName(metric: cz.ok2clj.evobdbridge.core.Metric): String = if(context.resources.configuration.locales[0].language == "cs") metric.nameCs ?: metric.name else metric.name
+ fun metricName(metric: cz.ok2clj.evobdbridge.core.Metric): String = if(language == "cs") metric.nameCs ?: metric.name else metric.name
  val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
   if(result.values.any { !it }) message = R.string.permission
  }
@@ -123,7 +125,7 @@ private fun BridgeScreen(activity: MainActivity) {
     state.values[metric.id]?.let { value ->
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
       Text(metricName(metric),Modifier.weight(1f))
-      Text("%.1f %s".format(value,metric.unit),color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
+      Text((if(metric.id.startsWith("cell_voltage")) "%.3f %s" else "%.1f %s").format(value,metric.unit),color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      }
     }
    }

@@ -1,6 +1,6 @@
 # EV OBD Bridge
 
-Android 10+ (API 29), Kotlin / Jetpack Compose. Czech and English. Version 0.1.0-alpha01.
+Android 8+ (API 26), Kotlin / Jetpack Compose. Czech and English. Version 0.2.0-alpha01.
 
 Experimental local EV telemetry → Bluetooth ELM327 → MQTT TLS → Home Assistant. No mandatory cloud or subscription. This is an initial implementation, not certified vehicle compatibility.
 
@@ -11,7 +11,7 @@ Experimental local EV telemetry → Bluetooth ELM327 → MQTT TLS → Home Assis
 - Four JSON profiles: Renault Zoe ZE50, ZE40, Volkswagen ID.4, Škoda Enyaq first generation. See [profile evidence](docs/PROFILES.md).
 - Explicit read-only UDS 0x22 allowlist, serialized ELM requests, bounded reply parsing, range validation.
 - User-started foreground service with Stop notification, bounded wake lock, no boot start and no reconnect to the car.
-- Supply-voltage check via ATRV before each batch; fail closed below 12.2 V or on unknown voltage. Three consecutive invalid readings stop the session. 30-second polling and a 15-minute session guard.
+- Supply-voltage check via ATRV before each batch; fail closed below 12.2 V or on unknown voltage. Three consecutive invalid readings stop the session. selectable 5/10/30/60/300-second target periods and a hard 15-minute session timeout.
 - SQLite history (50,000 samples), bounded event logs (1,000), CSV export via Android file picker.
 - TLS-only MQTT 3.1.1, system trust store and hostname verification, QoS 1, retained HA discovery and availability, LWT, non-retained state, 120-second sensor expiry. Broker retry does not reconnect the vehicle.
 - MQTT password encrypted with Android Keystore AES-GCM; backup disabled; no VIN, GPS, analytics, raw reply or credential logging.
@@ -33,9 +33,11 @@ JDK 17, Android SDK 35 / Build Tools 35.0.0, Gradle 8.11.1 (wrapper included):
 
 ```sh
 ./gradlew :core:test :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
-./gradlew :app:connectedDebugAndroidTest  # connected API 29+ emulator/device
+./gradlew :app:connectedDebugAndroidTest  # connected API 26+ emulator/device
 ```
 
-Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. CI also runs a Compose demo start/stop test on an API 29 emulator. CI uploads reports and APKs; it does not publish releases. Debug keys differ between clean CI runners and local builds, so uninstall may be required when changing build sources (this deletes app data). Stable release signing is intentionally not configured and no private signing key is committed.
+Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. CI also runs a Compose demo start/stop test on API 26, 29 and 35 emulators. CI uploads reports and APKs; it does not publish releases. Debug keys differ between clean CI runners and local builds, so uninstall may be required when changing build sources (this deletes app data). Stable release signing is intentionally not configured and no private signing key is committed.
 
 See [verification](docs/VERIFICATION.md), [architecture](docs/ARCHITECTURE.md), [profiles](docs/PROFILES.md), and [third-party notices](THIRD_PARTY.md). Source code is GPL-3.0-or-later; adapted MEB profile data is CC BY-SA 4.0. Do not strip attribution when redistributing.
+
+New metrics, reading settings, interval semantics and compatibility evidence: [0.2 release notes](docs/RELEASE-0.2.md).
