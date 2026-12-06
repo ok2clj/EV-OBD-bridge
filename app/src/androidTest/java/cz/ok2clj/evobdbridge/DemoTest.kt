@@ -14,11 +14,10 @@ class DemoTest {
   if(Build.VERSION.SDK_INT >= 33) {
    InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(
     "pm grant ${compose.activity.packageName} android.permission.POST_NOTIFICATIONS"
-   ).use { it.readTextForTest() }
+   ).let { descriptor ->
+    android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() }
+   }
   }
- }
- private fun android.os.ParcelFileDescriptor.readTextForTest() {
-  java.io.FileInputStream(fileDescriptor).use { it.readBytes() }
  }
  @Test fun demoStartsAndStopsWithoutBluetooth() {
   compose.onNodeWithText(compose.activity.getString(R.string.start)).performScrollTo().performClick()
