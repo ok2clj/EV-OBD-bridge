@@ -36,4 +36,13 @@ Deferred: complete per-cell arrays (pack-count dependent and polling-heavy), bit
 
 ## Verification
 
-Build, unit, UI and loopback MQTT checks are recorded here after CI completes. The loopback fixture checks the real Paho client sends a plaintext MQTT CONNECT with dummy credentials, receives CONNACK/PUBACK and publishes state; it is not an end-to-end Home Assistant or vehicle test.
+GitHub Actions [run 47767451740](https://github.com/ok2clj/EV-OBD-bridge/actions/runs/47767451740) passed at code/resource commit `6c8373354c4bd23270aa17e610a7fdee8bd0bb4b` on 2026-12-07:
+
+- `:core:test`: 20 JVM test methods passed, including source mapping evidence for all 59 metrics.
+- `:app:lintDebug`, `:app:assembleDebug` and `:app:assembleDebugAndroidTest`: successful.
+- Android API 26, 29 and 35 (Android 8/10/15): four instrumentation tests passed on each emulator, including demo, metric selection, TLS switch and real plaintext MQTT publication.
+- Debug APK ZIP: [Actions artifact 16037580605](https://github.com/ok2clj/EV-OBD-bridge/actions/runs/47767451740/artifacts/16037580605), 9,235,627 bytes, archive SHA-256 `48957048e33ddfc69d41584e31bfdd0715b1318d93e5fba0396a193e06d49aa8` (this is the ZIP digest, not the APK digest). GitHub authentication is required for the private repository; the artifact expires 2027-03-07. Extract `app-debug.apk` to install.
+
+The local Gradle attempt was blocked by the desktop sandbox denying a daemon socket; the successful builds and emulator tests above ran in Actions. This is a debug-signed test build. Stable release signing is pending; if Android rejects an update because its debug certificate differs, export local data before uninstalling the old build.
+
+No vehicle, vLinker MC+, physical phone screen-off endurance, live Home Assistant instance or live TLS broker was tested. The loopback fixture checks the real Paho client sends a plaintext MQTT CONNECT with dummy credentials, receives CONNACK/PUBACK and publishes state; it is not an end-to-end Home Assistant or vehicle test.

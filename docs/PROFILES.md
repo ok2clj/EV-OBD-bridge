@@ -1,6 +1,6 @@
 # Profile evidence and limitations
 
-Initial evidence checked 2026-11-28; extensions checked 2026-12-06. The table below describes the initial 0.1 subset; see [0.2 additions](RELEASE-0.2.md) for all currently selectable metrics. "Source checked" means a request, address and formula were located in a pinned public source. It does not mean this project was tested on a car.
+Initial evidence checked 2026-11-28; latest extensions and sources checked 2026-12-07. The table below describes the initial 0.1 subset; see [0.3 additions and audit](RELEASE-0.3.md) for currently selectable metrics and current Enyaq evidence. "Source checked" means a request, address and formula were located in a pinned public source. It does not mean this project was tested on a car.
 
 | Profile | Initial metrics | Source | Hardware status |
 |---|---|---|---|
@@ -13,7 +13,7 @@ CanZE revision: `e9554a6081187b034ff79d032e2eaeb94c1206b1`, GPL-3.0-or-later. ZE
 
 OBDb ID.4 revision: `f0f88ef0eb37c3221acae9f6ae2273bb0281f623`, CC BY-SA 4.0. Request header `17FC007B`, response `17FE007B`, CAN 29-bit 500 kbit/s. We expand OBDb's `pri=17`, `hdr=FC00`, `tst=7B`. 2021 fixture `17FE007B0462028CAE` yields approximately 70.76522%. ELM CAF1/H0 removes the CAN header and single-frame length before our decoder. Test includes this normalized payload. Enyaq repository `a620a2e4e8663c207ece15aa7559aae5e0e759a1` has no commands; it is not evidence of Enyaq compatibility.
 
-Transport assumptions requiring hardware validation: ELM ISO-TP CAF1 output normalization, 29-bit ATCP/ATSH addressing, receive filter, adapter clone command support, actual BLE GATT mapping and notification/write behavior. This alpha accepts only complete compact replies. It deliberately rejects raw CAN and indexed multiline dumps. Large multi-frame replies, arbitrary bitfields, actual battery current/power, charging-state detection and complete cell arrays remain unsupported. Version 0.2 adds signed decoding, selected temperature signals, min/max cell voltage and charging-power limits.
+Transport assumptions requiring hardware validation: ELM ISO-TP CAF1 output normalization, 29-bit ATCP/ATSH addressing, receive filter, adapter clone command support, actual BLE GATT mapping and notification/write behavior. This alpha accepts only complete compact replies. It deliberately rejects raw CAN and indexed multiline dumps. Large multi-frame replies, arbitrary bitfields, instantaneous battery power, charging-state detection and complete cell arrays remain unsupported. Version 0.3 adds selected battery-current readings; version 0.2 added signed decoding, selected temperature signals, min/max cell voltage and charging-power limits.
 
 ## JSON schema version 1
 

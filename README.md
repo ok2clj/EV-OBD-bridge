@@ -2,7 +2,7 @@
 
 Android 8+ (API 26), Kotlin / Jetpack Compose. Czech and English. Version 0.3.0-alpha01.
 
-Experimental local EV telemetry → Bluetooth ELM327 → MQTT TLS → Home Assistant. No mandatory cloud or subscription. This is an initial implementation, not certified vehicle compatibility.
+Experimental local EV telemetry → Bluetooth ELM327 → MQTT (TLS / optional TCP) → Home Assistant. No mandatory cloud or subscription. This is an initial implementation, not certified vehicle compatibility.
 
 ## What is implemented
 
