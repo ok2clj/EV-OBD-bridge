@@ -22,11 +22,12 @@ class ElmSession(private val transport: ObdTransport, private val profile: Profi
  suspend fun initialize() {
   listOf("ATE0", "ATL0", "ATS0", "ATH0", "ATCAF1", "ATCFC1", "ATST64", "ATSP${profile.protocol}").forEach { ok(it) }
  }
- suspend fun read(metric: Metric): Double? {
+ suspend fun read(metric: Metric): Double? = Elm.decode(readReply(metric),metric)
+ suspend fun readReply(metric: Metric): String {
   if (profile.protocol == "7") ok("ATCP${metric.header.take(2)}")
   ok("ATSH" + if (profile.protocol == "7") metric.header.drop(2) else metric.header)
   ok("ATCRA${metric.responseHeader}")
-  return Elm.decode(command(metric.request), metric)
+  return command(metric.request)
  }
  private suspend fun ok(c: String) { check(command(c).contains("OK", ignoreCase = true)) { "Adapter rejected $c" } }
 }

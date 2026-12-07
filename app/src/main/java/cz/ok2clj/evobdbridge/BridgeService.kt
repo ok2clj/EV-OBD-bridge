@@ -93,8 +93,13 @@ class BridgeService: Service() {
     val stop = guard.beforePoll(SystemClock.elapsedRealtime(),voltage)
     if(stop != null) { BridgeRuntime.state.update { it.copy(status=stop.name.lowercase()) }; break }
     val values = linkedMapOf<String,Double>()
+    val replies = mutableMapOf<String,String>()
     for(metric in profile.metrics) {
-     val value = if(demo) metric.demo else session!!.read(metric)
+     val value = if(demo) metric.demo else {
+      val key="${metric.header}/${metric.responseHeader}/${metric.request}"
+      val raw = replies[key] ?: session!!.readReply(metric).also { replies[key]=it }
+      Elm.decode(raw,metric)
+     }
      val reason = guard.response(value != null)
      if(reason != null) { BridgeRuntime.state.update { it.copy(status="no_response") }; return@coroutineScope }
      if(value != null) values[metric.id] = value

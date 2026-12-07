@@ -22,3 +22,5 @@ Use a bundled JSON as the template. Required: schemaVersion, stable id/name, pro
 Only the two source licenses currently reviewed are allowed by the importer. Add code support after reviewing another license rather than relabelling someone else's data. IDs, file sizes, request shape, addressing, offsets and numerical bounds are checked before use. Bundled profiles can be overridden by the same id through the local importer; the UI's manual awake confirmation still applies. Use a new id to preserve existing HA entity meaning.
 
 For new selectable metrics, signed decoding, configurable periods and Android 8 support see [0.2 notes](RELEASE-0.2.md).
+
+Version 0.3 refreshes ID.4/Enyaq sources, adds explicitly selected measurements and documents the full structural inventory: [0.3 notes](RELEASE-0.3.md).

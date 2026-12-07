@@ -4,17 +4,16 @@ import cz.ok2clj.evobdbridge.core.*
 import com.google.gson.Gson
 import org.eclipse.paho.client.mqttv3.*
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
-import java.net.URI
 
 class MqttBridge(settings: Settings, private val profile: Profile, private val demo: Boolean, private val period: Int = 30, private val fullProfile: Profile = profile) {
  private val node = Discovery.node(settings.installation, profile, demo)
  private val uri = settings.get("broker")
+ private val tls = settings.get("mqtt_tls", "true") != "false"
  private val username = settings.get("username")
  private val password = settings.password()
  private var client: MqttClient? = null
  fun connect() {
-  val parsed = URI(uri)
-  require(parsed.scheme == "ssl" && !parsed.host.isNullOrBlank() && parsed.userInfo == null && parsed.port in 1..65535 && parsed.path.isNullOrEmpty() && parsed.query == null && parsed.fragment == null) { "Use ssl://hostname:8883" }
+  MqttEndpoint.validate(uri,tls)
   val c = MqttClient(uri, node, MemoryPersistence()).apply { timeToWait = 10_000 }; client = c
   val options = MqttConnectOptions().apply {
    isCleanSession = true; isAutomaticReconnect = false; connectionTimeout = 10; keepAliveInterval = 30

@@ -25,3 +25,9 @@ Primary implementation references:
 - https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery
 - https://www.elmelectronics.com/wp-content/uploads/2016/07/ELM327DS.pdf
 - vLinker MC+ vendor forum UUID discussion: https://forum.vgatemall.com/printthread.php?tid=9336 (access denied during audit). UART identifiers are candidates pending physical GATT discovery; they are not claimed vendor-confirmed.
+
+## Supplemental source audit — 2026-12-07 / version 0.3
+
+The latest OBDb Volkswagen-ID.4 revision `4b3561e069463fb3f98ad15dbbf14678caf5ddbe` and Skoda-Enyaq revision `62294bb80cfe6c2bcac7eddc8096fdb0ac733824` were read in full for structural inventory; selected additional signals were adapted and tested against source-formula evidence. Both LICENSE files were checked to state CC BY-SA 4.0. Credit: OBDb contributors; source https://github.com/OBDb/Volkswagen-ID.4 and https://github.com/OBDb/Skoda-Enyaq . Adaptations include JSON conversion, Czech labels, selected fields, conservative plausibility ranges and Android decoding. These data/fixture adaptations remain CC BY-SA 4.0; there is no endorsement.
+
+The Enyaq statement about an empty signalset above applies only to the initial historical snapshot; the current version uses its own non-empty licensed definitions. CanZE remains at the same pinned GPL-3.0-or-later revision. Structural inventory includes duplicate/template/unsupported records and is not vehicle validation. OBDb's request to contact its maintainer before a product launch still applies as a notice; no contact was made on the user's behalf. Full runtime notices remain in APK assets.

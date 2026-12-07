@@ -34,7 +34,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.*
 import java.text.DateFormat
 import java.util.Date
-import java.net.URI
+import cz.ok2clj.evobdbridge.core.MqttEndpoint
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 
 class MainActivity: ComponentActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,6 +65,7 @@ private fun BridgeScreen(activity: MainActivity) {
  var awake by remember { mutableStateOf(false) }
  var transport by remember { mutableStateOf(settings.get("transport","BLE")) }
  var address by remember { mutableStateOf(settings.get("address")) }
+ var mqttTls by remember { mutableStateOf(settings.get("mqtt_tls", "true") != "false") }
  var broker by remember { mutableStateOf(settings.get("broker")) }
  var username by remember { mutableStateOf(settings.get("username")) }
  var password by remember { mutableStateOf("") }
@@ -115,7 +118,7 @@ private fun BridgeScreen(activity: MainActivity) {
   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
    TextButton(onClick={ settings.set("language","cs"); activity.recreate() }) { Text("Čeština") }
    TextButton(onClick={ settings.set("language","en"); activity.recreate() }) { Text("English") }
-   Text("0.2.0 α",Modifier.padding(top=12.dp),style=MaterialTheme.typography.labelMedium)
+   Text("0.3.0 α",Modifier.padding(top=12.dp),style=MaterialTheme.typography.labelMedium)
   }
   Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
    Text(stringResource(status(state.status)),style=MaterialTheme.typography.titleLarge)
@@ -125,7 +128,7 @@ private fun BridgeScreen(activity: MainActivity) {
     state.values[metric.id]?.let { value ->
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
       Text(metricName(metric),Modifier.weight(1f))
-      Text((if(metric.id.startsWith("cell_voltage")) "%.3f %s" else "%.1f %s").format(value,metric.unit),color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
+      Text((if(metric.unit.isBlank() || metric.unit == "rpm" || metric.id == "odometer") "%.0f %s" else if(metric.id.startsWith("cell_voltage")) "%.3f %s" else "%.1f %s").format(value,metric.unit),color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      }
     }
    }
@@ -204,13 +207,20 @@ private fun BridgeScreen(activity: MainActivity) {
   HorizontalDivider()
   Text(stringResource(R.string.settings),style=MaterialTheme.typography.titleLarge)
   Text(stringResource(R.string.mqtt_hint),style=MaterialTheme.typography.bodySmall)
-  OutlinedTextField(value=broker,onValueChange={broker=it},label={Text(stringResource(R.string.broker))},singleLine=true,enabled=!state.running,modifier=Modifier.fillMaxWidth())
+  Row(Modifier.fillMaxWidth().toggleable(value=mqttTls,enabled=!state.running,role=Role.Switch,onValueChange={ enabled ->
+   mqttTls=enabled;broker=MqttEndpoint.switchTransport(broker,enabled)
+  })) {
+   Text(stringResource(R.string.mqtt_tls),Modifier.weight(1f).padding(top=12.dp))
+   Switch(checked=mqttTls,onCheckedChange=null,enabled=!state.running)
+  }
+  if(!mqttTls) Text(stringResource(R.string.mqtt_plain_warning),color=MaterialTheme.colorScheme.primary)
+  OutlinedTextField(value=broker,onValueChange={broker=it},label={Text(stringResource(if(mqttTls) R.string.broker else R.string.broker_plain))},singleLine=true,enabled=!state.running,modifier=Modifier.fillMaxWidth())
   OutlinedTextField(value=username,onValueChange={username=it},label={Text(stringResource(R.string.username))},singleLine=true,enabled=!state.running,modifier=Modifier.fillMaxWidth())
   OutlinedTextField(value=password,onValueChange={password=it;passwordEdited=true},label={Text(stringResource(R.string.password))},visualTransformation=PasswordVisualTransformation(),singleLine=true,enabled=!state.running,modifier=Modifier.fillMaxWidth())
   OutlinedButton(enabled=!state.running,onClick={
    runCatching {
-    if(broker.isNotBlank()) { val uri=URI(broker.trim()); require(uri.scheme=="ssl" && !uri.host.isNullOrBlank() && uri.port in 1..65535 && uri.userInfo==null && uri.path.isNullOrEmpty() && uri.query==null && uri.fragment==null) }
-    settings.set("broker",broker.trim());settings.set("username",username)
+    if(broker.isNotBlank()) MqttEndpoint.validate(broker,mqttTls)
+    settings.set("broker",broker.trim());settings.set("username",username);settings.set("mqtt_tls",mqttTls.toString())
     if(passwordEdited) settings.password(password)
     password="";passwordEdited=false
    }.onSuccess { message=R.string.saved }.onFailure { message=R.string.invalid }

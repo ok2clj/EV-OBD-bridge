@@ -13,7 +13,7 @@
  <string name="sleep_warning">Čtecí dotazy mohou probudit vozidlo. Před zamknutím čtení zastav. Bez automatického restartu a opětovného připojování. Spánek adaptéru není ověřen.</string>
  <string name="start">Spustit čtení</string>
  <string name="stop">Zastavit</string>
- <string name="settings">MQTT přes TLS</string>
+ <string name="settings">Připojení MQTT</string>
  <string name="broker">Broker: ssl://hostname:8883</string>
  <string name="username">Uživatelské jméno</string>
  <string name="password">Heslo</string>
@@ -48,13 +48,16 @@
  <string name="demo_short">Demo</string>
  <string name="live_short">Vozidlo</string>
  <string name="language">Jazyk</string>
- <string name="mqtt_hint">Prázdný broker vypne MQTT. Ověřuje se certifikát i název serveru. Demo má v Home Assistantu samostatné entity.</string>
+ <string name="mqtt_hint">Prázdný broker vypne MQTT. TLS ověřuje důvěryhodný certifikát i název serveru. Vypnutí TLS je výslovná volba; aplikace jej nevypíná automaticky. Demo má samostatné entity.</string>
  <string name="exported">Export dokončen</string>
  <string name="import_hint">Importuj jen prověřené profily. Povoleny jsou jen dotazy UDS 0x22; import sám nepotvrzuje kompatibilitu.</string>
- <string name="enyaq_warning">Enyaq používá neověřený profil odvozený z ID.4. Je nutný test na vozidle.</string>
+ <string name="enyaq_warning">Komunitní definice Enyaqu mají ověřený zdroj; kompatibilita s tvým autem zatím ověřená není.</string>
 <string name="read_settings">Nastavení vyčítání</string>
 <string name="choose_values">Vyčítané hodnoty (alespoň jedna)</string>
 <string name="period">Požadovaná perioda aktualizace</string>
 <string name="period_hint">Od začátku dávky k začátku další. Pomalé odpovědi nebo více hodnot mohou interval prodloužit. Častější čtení může bránit uspání auta. Limit relace 15 minut zůstává.</string>
 <string name="done">Hotovo</string>
+<string name="mqtt_tls">Šifrování MQTT (TLS)</string>
+<string name="mqtt_plain_warning">Bez TLS se měření i heslo přenáší nešifrovaně. Používej jen důvěryhodnou síť.</string>
+<string name="broker_plain">Broker: tcp://adresa:1883</string>
 </resources>

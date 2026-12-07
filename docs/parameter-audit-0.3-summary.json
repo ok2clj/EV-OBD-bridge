@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-07",
+  "scope": "All Fields CSV records in CanZE ZOE/ZOE_Ph2 and all signals in current OBDb ID4/Enyaq default signalsets. Structural screening only; not all candidates are individually validated or implemented. Unknown manufacturer-only parameters are outside this scope.",
+  "records": 49863,
+  "classifications": {
+    "outside_supported_read_service": 10052,
+    "byte_aligned_candidate_requires_review": 8275,
+    "special_decode_or_long_payload_required": 29871,
+    "identity_configuration_or_location_excluded": 715,
+    "capability_bitmap": 449,
+    "implemented": 81,
+    "passive_or_no_request": 420
+  },
+  "sources": {
+    "CanZE/ZOE": {
+      "outside_supported_read_service": 6931,
+      "byte_aligned_candidate_requires_review": 894,
+      "special_decode_or_long_payload_required": 1288,
+      "identity_configuration_or_location_excluded": 94,
+      "capability_bitmap": 39,
+      "implemented": 27,
+      "passive_or_no_request": 420
+    },
+    "CanZE/ZOE_Ph2": {
+      "outside_supported_read_service": 3121,
+      "special_decode_or_long_payload_required": 28523,
+      "byte_aligned_candidate_requires_review": 6906,
+      "identity_configuration_or_location_excluded": 621,
+      "capability_bitmap": 410,
+      "implemented": 26
+    },
+    "OBDb/Enyaq": {
+      "byte_aligned_candidate_requires_review": 229,
+      "special_decode_or_long_payload_required": 32,
+      "implemented": 14
+    },
+    "OBDb/ID4": {
+      "byte_aligned_candidate_requires_review": 246,
+      "special_decode_or_long_payload_required": 28,
+      "implemented": 14
+    }
+  },
+  "profile_metric_counts": {
+    "zoe_ze40": 14,
+    "zoe_ze50": 17,
+    "skoda_enyaq_gen1": 14,
+    "vw_id4": 14
+  },
+  "revisions": {
+    "zoe_ze40": [
+      {
+        "url": "https://github.com/fesch/CanZE",
+        "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+        "license": "GPL-3.0-or-later"
+      }
+    ],
+    "zoe_ze50": [
+      {
+        "url": "https://github.com/fesch/CanZE",
+        "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+        "license": "GPL-3.0-or-later"
+      }
+    ],
+    "skoda_enyaq_gen1": [
+      {
+        "url": "https://github.com/OBDb/Skoda-Enyaq",
+        "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+        "license": "CC-BY-SA-4.0"
+      }
+    ],
+    "vw_id4": [
+      {
+        "url": "https://github.com/OBDb/Volkswagen-ID.4",
+        "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+        "license": "CC-BY-SA-4.0"
+      }
+    ]
+  }
+}

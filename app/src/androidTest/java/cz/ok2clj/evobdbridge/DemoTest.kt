@@ -31,4 +31,11 @@ class DemoTest {
   compose.onNodeWithText("300 s").performScrollTo().assertExists()
   compose.onNodeWithText(compose.activity.getString(R.string.done)).performClick()
  }
+ @Test fun mqttEncryptionCanBeDisabledExplicitly() {
+  val label=compose.activity.getString(R.string.mqtt_tls)
+  compose.onNodeWithText(label).performScrollTo().performClick()
+  compose.onNodeWithText(compose.activity.getString(R.string.mqtt_plain_warning)).assertExists()
+  compose.onNodeWithText(label).performScrollTo().performClick()
+  compose.onNodeWithText(compose.activity.getString(R.string.mqtt_plain_warning)).assertDoesNotExist()
+ }
 }

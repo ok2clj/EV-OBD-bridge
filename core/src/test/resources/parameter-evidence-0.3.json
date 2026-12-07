@@ -1,0 +1,1123 @@
+[
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "soc",
+    "request": "22028C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 20.4,
+    "div": 46,
+    "add": -6.4,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "pack_voltage",
+    "request": "221E3B",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "temperature_min",
+    "request": "221E0F",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "temperature_max",
+    "request": "221E0E",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "battery_current_alt",
+    "request": "221E3E",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 4,
+    "mul": 1,
+    "div": 100,
+    "add": -1500,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "charge_current_limit",
+    "request": "221E1B",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 5,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "discharge_current_limit",
+    "request": "221E1C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 5,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "cell_soc_min",
+    "request": "221E2D",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "cell_soc_max",
+    "request": "221E2C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "cell_voltage_min",
+    "request": "221E34",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4096,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "cell_voltage_max",
+    "request": "221E33",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4096,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "temperature_inlet",
+    "request": "22189D",
+    "responseHeader": "17FE007B",
+    "offset": 2,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "temperature_outlet",
+    "request": "22189D",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "skoda_enyaq_gen1",
+    "id": "soc_bms",
+    "request": "223DEF",
+    "responseHeader": "17FE0076",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Skoda-Enyaq",
+      "revision": "62294bb80cfe6c2bcac7eddc8096fdb0ac733824",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC0076"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "soc",
+    "request": "22028C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 20.4,
+    "div": 46,
+    "add": -6.4,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "pack_voltage",
+    "request": "221E3B",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "temperature_min",
+    "request": "221E0F",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "temperature_max",
+    "request": "221E0E",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "soc_bms",
+    "request": "223DEF",
+    "responseHeader": "17FE0076",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC0076"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "battery_current_alt",
+    "request": "221E3E",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 4,
+    "mul": 1,
+    "div": 100,
+    "add": -1500,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "charge_current_limit",
+    "request": "221E1B",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 5,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "discharge_current_limit",
+    "request": "221E1C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 5,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "cell_soc_min",
+    "request": "221E2D",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "cell_soc_max",
+    "request": "221E2C",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 100,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "cell_voltage_min",
+    "request": "221E34",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4096,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "cell_voltage_max",
+    "request": "221E33",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 4096,
+    "add": 0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "temperature_inlet",
+    "request": "22189D",
+    "responseHeader": "17FE007B",
+    "offset": 2,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "vw_id4",
+    "id": "temperature_outlet",
+    "request": "22189D",
+    "responseHeader": "17FE007B",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1,
+    "div": 64,
+    "add": 0,
+    "signed": true,
+    "source": {
+      "url": "https://github.com/OBDb/Volkswagen-ID.4",
+      "revision": "4b3561e069463fb3f98ad15dbbf14678caf5ddbe",
+      "license": "CC-BY-SA-4.0"
+    },
+    "sourceFile": "signalsets/v3/default.json",
+    "header": "17FC007B"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "soc",
+    "request": "222002",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.02,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "soh",
+    "request": "223206",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "temperature_avg",
+    "request": "222001",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -40.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "vehicle_speed",
+    "request": "222003",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "pack_voltage",
+    "request": "222004",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.5,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "supply_voltage",
+    "request": "222005",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "odometer",
+    "request": "222006",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 3,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "dcdc_current",
+    "request": "223025",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "charge_current",
+    "request": "223110",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "discharge_power_limit",
+    "request": "22320A",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 0.5,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "charge_power_limit",
+    "request": "22320B",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 0.5,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "available_energy",
+    "request": "22320C",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.005,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "coolant_temperature",
+    "request": "223307",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -40.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze40",
+    "id": "motor_rpm",
+    "request": "222242",
+    "responseHeader": "7EC",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 1.0,
+    "div": 1,
+    "add": -32768.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE/EVC_Fields.csv",
+    "header": "7E4"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "soc",
+    "request": "229002",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "pack_voltage",
+    "request": "229005",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.1,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "soh",
+    "request": "229003",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "cell_voltage_min",
+    "request": "229009",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.000976563,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "cell_voltage_max",
+    "request": "229007",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.000976563,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "supply_voltage",
+    "request": "229011",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.000976563,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "temperature_avg",
+    "request": "229012",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.0625,
+    "div": 1,
+    "add": -40.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "temperature_min",
+    "request": "229013",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.0625,
+    "div": 1,
+    "add": -40.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "temperature_max",
+    "request": "229014",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.0625,
+    "div": 1,
+    "add": -40.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "charge_power_limit",
+    "request": "229018",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "soc_bms",
+    "request": "229001",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -3.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "battery_current",
+    "request": "22900D",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 4,
+    "mul": 0.025,
+    "div": 1,
+    "add": -1200.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "regen_power_limit",
+    "request": "22900E",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "discharge_power_limit",
+    "request": "22900F",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 2,
+    "mul": 0.01,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "cell_voltage_sum",
+    "request": "229006",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 4,
+    "mul": 0.0009765625,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "cell_voltage_min_index",
+    "request": "22900A",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  },
+  {
+    "profile": "zoe_ze50",
+    "id": "cell_voltage_max_index",
+    "request": "229008",
+    "responseHeader": "18DAF1DB",
+    "offset": 0,
+    "bytes": 1,
+    "mul": 1.0,
+    "div": 1,
+    "add": -0.0,
+    "signed": false,
+    "source": {
+      "url": "https://github.com/fesch/CanZE",
+      "revision": "e9554a6081187b034ff79d032e2eaeb94c1206b1",
+      "license": "GPL-3.0-or-later"
+    },
+    "sourceFile": "ZOE_Ph2/LBC_Fields.csv",
+    "header": "18DADBF1"
+  }
+]

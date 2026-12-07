@@ -13,7 +13,7 @@
  <string name="sleep_warning">Read requests can wake a vehicle. Stop before locking it. No automatic restart or reconnect. Adapter sleep behavior is unverified.</string>
  <string name="start">Start session</string>
  <string name="stop">Stop</string>
- <string name="settings">MQTT over TLS</string>
+ <string name="settings">MQTT connection</string>
  <string name="broker">Broker: ssl://hostname:8883</string>
  <string name="username">Username</string>
  <string name="password">Password</string>
@@ -48,13 +48,16 @@
  <string name="demo_short">Demo</string>
  <string name="live_short">Vehicle</string>
  <string name="language">Language</string>
- <string name="mqtt_hint">Empty broker disables MQTT. Uses system trusted certificates and checks the hostname. Demo has separate Home Assistant entities.</string>
+ <string name="mqtt_hint">Empty broker disables MQTT. TLS validates the system-trusted certificate and hostname. Disabling TLS is explicit; there is no automatic downgrade. Demo uses separate entities.</string>
  <string name="exported">Export complete</string>
  <string name="import_hint">Import only reviewed profiles. UDS 0x22 reads are enforced; importing a profile does not prove compatibility.</string>
- <string name="enyaq_warning">Enyaq uses an unverified adaptation of the ID.4 profile. Vehicle testing is required.</string>
+ <string name="enyaq_warning">Community Enyaq definitions are source-checked; compatibility with your car remains unverified.</string>
 <string name="read_settings">Reading settings</string>
 <string name="choose_values">Values to read (at least one)</string>
 <string name="period">Target update period</string>
 <string name="period_hint">Measured from batch start to batch start. Slow replies or many values can extend the interval. Faster polling can keep the car awake. The 15-minute session limit remains.</string>
 <string name="done">Done</string>
+<string name="mqtt_tls">MQTT encryption (TLS)</string>
+<string name="mqtt_plain_warning">Without TLS, measurements and your password are sent unencrypted. Use only a trusted network.</string>
+<string name="broker_plain">Broker: tcp://hostname:1883</string>
 </resources>

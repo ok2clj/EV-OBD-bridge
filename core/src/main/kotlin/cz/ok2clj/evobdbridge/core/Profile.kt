@@ -9,13 +9,14 @@ data class Metric(val id: String, val name: String, val request: String, val hea
  val add: Double, val min: Double, val max: Double, val unit: String, val deviceClass: String,
  val demo: Double, val signed: Boolean = false, val nameCs: String? = null)
 data class Profile(val schemaVersion: Int, val id: String, val name: String, val protocol: String,
- val status: String, val sources: List<Source>, val metrics: List<Metric>) {
+ val status: String, val sources: List<Source>, val metrics: List<Metric>, val defaultMetricIds: List<String>? = null) {
  fun validate(): Profile {
   require(schemaVersion == 1 && id.matches(Regex("[a-z0-9_]{1,48}")))
   require(name.isNotBlank() && status == "experimental")
   require(protocol in setOf("6", "7"))
   require(sources.isNotEmpty() && sources.all { it.url.startsWith("https://") && it.revision.isNotBlank() && it.license in setOf("GPL-3.0-or-later", "CC-BY-SA-4.0") })
   require(metrics.isNotEmpty() && metrics.size <= 32 && metrics.map { it.id }.distinct().size == metrics.size)
+  defaultMetricIds?.let { require(it.isNotEmpty() && it.distinct().size == it.size && it.all { id -> metrics.any { m -> m.id == id } }) }
   metrics.forEach {
    require(it.id.matches(Regex("[a-z0-9_]{1,48}")) && it.name.isNotBlank())
    require(it.request.matches(Regex("22[0-9A-F]{4}"))) // Only UDS ReadDataByIdentifier. No arbitrary ELM/CAN input.

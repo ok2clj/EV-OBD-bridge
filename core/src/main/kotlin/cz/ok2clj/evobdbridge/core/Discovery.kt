@@ -13,9 +13,9 @@ object Discovery {
   put("value_template", "{{ value_json.${metric.id} }}")
   put("availability_topic", "evobd/$node/availability")
   put("expire_after", expirySeconds)
-  put("unit_of_measurement", metric.unit)
+  if(metric.unit.isNotBlank()) put("unit_of_measurement", metric.unit)
   if (metric.deviceClass.isNotBlank()) put("device_class", metric.deviceClass)
-  put("state_class", "measurement")
-  put("device", mapOf("identifiers" to listOf(node), "name" to (profile.name + if (demo) " Demo" else ""), "manufacturer" to "EV OBD Bridge", "model" to profile.id, "sw_version" to "0.2.0-alpha01"))
+  put("state_class", if(metric.id == "odometer") "total_increasing" else "measurement")
+  put("device", mapOf("identifiers" to listOf(node), "name" to (profile.name + if (demo) " Demo" else ""), "manufacturer" to "EV OBD Bridge", "model" to profile.id, "sw_version" to "0.3.0-alpha01"))
  })
 }
